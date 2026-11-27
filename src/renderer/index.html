@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Little Oddling</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+<style>
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    background: transparent;
+    -webkit-user-select: none; user-select: none;
+    cursor: default;
+  }
+  body.grabbing, body.grabbing * { cursor: grabbing !important; }
+  /* The "world" is the whole screen's coordinate space; the small window is a camera that slides over it. */
+  #world { position: absolute; left: 0; top: 0; pointer-events: none; }
+  #shadow {
+    position: absolute; left: 0; top: 0; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(60, 40, 60, .30), rgba(60, 40, 60, 0));
+    will-change: transform, opacity;
+  }
+  #creature { position: absolute; left: 0; top: 0; will-change: transform; }
+  #fx { position: absolute; inset: 0; }
+  .p {
+    position: absolute; pointer-events: none; will-change: transform, opacity;
+    transform: translate(-50%, -50%);
+    font: 700 16px ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
+    line-height: 1; white-space: nowrap;
+  }
+  .p svg { display: block; }
+</style>
+</head>
+<body>
+  <div id="world">
+    <div id="shadow"></div>
+    <div id="creature"></div>
+    <div id="fx"></div>
+  </div>
+  <script src="util.js"></script>
+  <script src="sound.js"></script>
+  <script src="rig.js"></script>
+  <script src="fx.js"></script>
+  <script src="brain.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
